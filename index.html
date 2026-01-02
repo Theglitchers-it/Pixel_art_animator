@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Art Animator - Retro Animation Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>█▀█ █ ▀▄▀ █▀▀ █░░   ▄▀█ █▀█ ▀█▀</h1>
+            <h2>RETRO ANIMATION STUDIO</h2>
+        </header>
+
+        <div class="main-layout">
+            <!-- Left Panel - Canvas -->
+            <div class="canvas-section">
+                <div class="canvas-header">
+                    <h3>Canvas</h3>
+                    <div class="canvas-controls">
+                        <label>Grid: <span id="grid-size-value">32</span>x<span id="grid-size-value-y">32</span></label>
+                        <select id="grid-size">
+                            <option value="16">16x16</option>
+                            <option value="32" selected>32x32</option>
+                            <option value="64">64x64</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="pixel-canvas"></canvas>
+                </div>
+                <div class="zoom-controls">
+                    <button id="zoom-out">-</button>
+                    <span id="zoom-value">8x</span>
+                    <button id="zoom-in">+</button>
+                </div>
+            </div>
+
+            <!-- Center Panel - Tools -->
+            <div class="tools-section">
+                <div class="tool-group">
+                    <h3>Tools</h3>
+                    <div class="tool-buttons">
+                        <button class="tool-btn active" data-tool="pen" title="Pen (P)">
+                            <span class="tool-icon">✏️</span>
+                        </button>
+                        <button class="tool-btn" data-tool="eraser" title="Eraser (E)">
+                            <span class="tool-icon">🧹</span>
+                        </button>
+                        <button class="tool-btn" data-tool="fill" title="Fill (F)">
+                            <span class="tool-icon">🪣</span>
+                        </button>
+                        <button class="tool-btn" data-tool="eyedropper" title="Eyedropper (I)">
+                            <span class="tool-icon">💧</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-group">
+                    <h3>Palette</h3>
+                    <div class="color-palette" id="color-palette">
+                        <!-- Default retro palette -->
+                        <div class="color-swatch active" data-color="#000000" style="background: #000000;"></div>
+                        <div class="color-swatch" data-color="#FFFFFF" style="background: #FFFFFF;"></div>
+                        <div class="color-swatch" data-color="#FF0000" style="background: #FF0000;"></div>
+                        <div class="color-swatch" data-color="#00FF00" style="background: #00FF00;"></div>
+                        <div class="color-swatch" data-color="#0000FF" style="background: #0000FF;"></div>
+                        <div class="color-swatch" data-color="#FFFF00" style="background: #FFFF00;"></div>
+                        <div class="color-swatch" data-color="#FF00FF" style="background: #FF00FF;"></div>
+                        <div class="color-swatch" data-color="#00FFFF" style="background: #00FFFF;"></div>
+                        <div class="color-swatch" data-color="#FFA500" style="background: #FFA500;"></div>
+                        <div class="color-swatch" data-color="#800080" style="background: #800080;"></div>
+                        <div class="color-swatch" data-color="#8B4513" style="background: #8B4513;"></div>
+                        <div class="color-swatch" data-color="#808080" style="background: #808080;"></div>
+                        <div class="color-swatch" data-color="#FFC0CB" style="background: #FFC0CB;"></div>
+                        <div class="color-swatch" data-color="#90EE90" style="background: #90EE90;"></div>
+                        <div class="color-swatch" data-color="#ADD8E6" style="background: #ADD8E6;"></div>
+                        <div class="color-swatch" data-color="#FFD700" style="background: #FFD700;"></div>
+                    </div>
+                    <input type="color" id="custom-color" value="#000000">
+                </div>
+
+                <div class="tool-group">
+                    <h3>Actions</h3>
+                    <button class="action-btn" id="clear-frame">Clear Frame</button>
+                    <button class="action-btn" id="copy-frame">Copy Frame</button>
+                    <button class="action-btn" id="paste-frame">Paste Frame</button>
+                </div>
+            </div>
+
+            <!-- Right Panel - Animation -->
+            <div class="animation-section">
+                <div class="preview-panel">
+                    <h3>Preview</h3>
+                    <div class="preview-container">
+                        <canvas id="preview-canvas"></canvas>
+                    </div>
+                    <div class="animation-controls">
+                        <button id="play-pause">▶️ Play</button>
+                        <label>FPS: <span id="fps-value">12</span></label>
+                        <input type="range" id="fps-slider" min="1" max="30" value="12">
+                    </div>
+                </div>
+
+                <div class="frames-panel">
+                    <div class="frames-header">
+                        <h3>Frames (<span id="frame-count">1</span>)</h3>
+                        <button id="add-frame">+ Add</button>
+                    </div>
+                    <div class="frames-container" id="frames-container">
+                        <!-- Frames will be added here dynamically -->
+                    </div>
+                </div>
+
+                <div class="export-panel">
+                    <h3>Export</h3>
+                    <button class="export-btn" id="export-png">📥 PNG</button>
+                    <button class="export-btn" id="export-gif">📥 GIF</button>
+                    <button class="export-btn" id="export-spritesheet">📥 Sprite Sheet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
